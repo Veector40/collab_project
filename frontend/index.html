@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwarmBot - Управление на Склад</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">SwarmBot Dashboard</span>
+            <span class="badge bg-success" id="connection-status">Свързан с Брокера (Симулация)</span>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            
+            <div class="col-md-3">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">Нова Задача</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="task-form">
+                            <div class="mb-3">
+                                <label for="shelfSelect" class="form-label">Избери Стелаж</label>
+                                <select class="form-select" id="shelfSelect" required>
+                                    <option value="">-- Избери --</option>
+                                    <option value="A1">Стелаж A1 (Електроника)</option>
+                                    <option value="B4">Стелаж B4 (Дрехи)</option>
+                                    <option value="C2">Стелаж C2 (Храни)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="destinationSelect" class="form-label">Дестинация</label>
+                                <select class="form-select" id="destinationSelect" required>
+                                    <option value="">-- Избери --</option>
+                                    <option value="pack1">Опаковъчна Зона 1</option>
+                                    <option value="pack2">Опаковъчна Зона 2</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Изпрати Заявка</button>
+                        </form>
+                    </div>
+                </div>
+
+                <button id="e-stop-btn" class="btn btn-danger w-100 py-3 fw-bold shadow">
+                    АВАРИЙНО СПИРАНЕ (E-STOP)
+                </button>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">Карта на склада (Реално време)</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="warehouse-map"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="card-title mb-0">Активни Роботи</h5>
+                    </div>
+                    <ul class="list-group list-group-flush" id="robot-list">
+                        </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
